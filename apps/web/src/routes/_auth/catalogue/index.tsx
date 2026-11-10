@@ -9,6 +9,7 @@ import {
 import {
 	DropdownMenu,
 	DropdownMenuContent,
+	DropdownMenuGroup,
 	DropdownMenuItem,
 	DropdownMenuLabel,
 	DropdownMenuSeparator,
@@ -337,27 +338,29 @@ function CataloguePage() {
 													<MoreHorizontal className="size-4" />
 												</DropdownMenuTrigger>
 												<DropdownMenuContent align="end" className="bg-card">
-													<DropdownMenuLabel>Manage</DropdownMenuLabel>
-													<DropdownMenuItem
-														render={
-															<Link
-																to="/catalogue/$bookId"
-																params={{ bookId: book.id }}
-															/>
-														}
-													>
-														<Eye className="size-3.5" />
-														View details
-													</DropdownMenuItem>
-													<DropdownMenuItem
-														onClick={() => {
-															setBookToEdit(book);
-															setFormOpen(true);
-														}}
-													>
-														<Pencil className="size-3.5" />
-														Edit
-													</DropdownMenuItem>
+													<DropdownMenuGroup>
+														<DropdownMenuLabel>Manage</DropdownMenuLabel>
+														<DropdownMenuItem
+															render={
+																<Link
+																	to="/catalogue/$bookId"
+																	params={{ bookId: book.id }}
+																/>
+															}
+														>
+															<Eye className="size-3.5" />
+															View details
+														</DropdownMenuItem>
+														<DropdownMenuItem
+															onClick={() => {
+																setBookToEdit(book);
+																setFormOpen(true);
+															}}
+														>
+															<Pencil className="size-3.5" />
+															Edit
+														</DropdownMenuItem>
+													</DropdownMenuGroup>
 													<DropdownMenuSeparator />
 													<DropdownMenuItem
 														variant="destructive"
