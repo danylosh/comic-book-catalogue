@@ -41,6 +41,12 @@ This project uses PostgreSQL with Prisma.
 npm run db:push
 ```
 
+4. Seed the demo catalogue, customers and orders:
+
+```bash
+npm run db:seed
+```
+
 Then, run the development server:
 
 ```bash
@@ -49,6 +55,15 @@ npm run dev
 
 Open [http://localhost:3003](http://localhost:3003) in your browser to see the web application.
 The API is running at [http://localhost:3002](http://localhost:3002).
+
+### Demo account
+
+The seed script creates a ready-to-use owner account and sample data:
+
+- **Email:** `owner@comicvault.test`
+- **Password:** `ComicVault123!`
+
+The frontend also has a one-click demo sign-in button on the login screen.
 
 ## UI Customization
 
