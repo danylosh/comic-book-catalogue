@@ -2,6 +2,7 @@ import { Button } from "@comic-book-catalogue/ui/components/button"
 import {
 	DropdownMenu,
 	DropdownMenuContent,
+	DropdownMenuGroup,
 	DropdownMenuItem,
 	DropdownMenuLabel,
 	DropdownMenuSeparator,
@@ -49,14 +50,16 @@ export default function UserMenu() {
 				<User className="h-4 w-4" />
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="end" className="w-56">
-				<DropdownMenuLabel>
-					<div className="flex flex-col gap-0.5">
-						<span className="text-sm text-foreground">
-							{session.user.name}
-						</span>
-						<span className="truncate font-normal">{session.user.email}</span>
-					</div>
-				</DropdownMenuLabel>
+				<DropdownMenuGroup>
+					<DropdownMenuLabel>
+						<div className="flex flex-col gap-0.5">
+							<span className="text-sm text-foreground">
+								{session.user.name}
+							</span>
+							<span className="truncate font-normal">{session.user.email}</span>
+						</div>
+					</DropdownMenuLabel>
+				</DropdownMenuGroup>
 				<DropdownMenuSeparator />
 				<DropdownMenuItem
 					render={<Link to="/dashboard" />}
