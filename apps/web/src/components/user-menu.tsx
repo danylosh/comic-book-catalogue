@@ -7,7 +7,7 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@comic-book-catalogue/ui/components/dropdown-menu"
-import { Link, useNavigate, useRouter } from "@tanstack/react-router"
+import { Link, useNavigate } from "@tanstack/react-router"
 import { LayoutDashboard, User, LogOut } from "lucide-react"
 import { toast } from "sonner"
 
@@ -15,7 +15,6 @@ import { authClient } from "@/lib/auth-client"
 
 export default function UserMenu() {
 	const navigate = useNavigate()
-	const router = useRouter()
 	const { data: session, isPending } = authClient.useSession()
 
 	if (isPending) {
@@ -52,7 +51,7 @@ export default function UserMenu() {
 			<DropdownMenuContent align="end" className="w-56">
 				<DropdownMenuLabel>
 					<div className="flex flex-col gap-0.5">
-						<span className="text-sm font-medium text-foreground">
+						<span className="text-sm text-foreground">
 							{session.user.name}
 						</span>
 						<span className="truncate font-normal">{session.user.email}</span>
