@@ -277,6 +277,7 @@ export function useCreateOrder() {
 	return useMutation({
 		mutationFn: api.orders.create,
 		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: queryKeys.books.root });
 			queryClient.invalidateQueries({ queryKey: ["orders"] });
 			queryClient.invalidateQueries({ queryKey: ["customers"] });
 			queryClient.invalidateQueries({ queryKey: queryKeys.summary });
@@ -296,6 +297,7 @@ export function useUpdateOrderStatus() {
 			status: Parameters<typeof api.orders.updateStatus>[1]["status"];
 		}) => api.orders.updateStatus(id, { status }),
 		onSuccess: (order) => {
+			queryClient.invalidateQueries({ queryKey: queryKeys.books.root });
 			queryClient.invalidateQueries({ queryKey: ["orders"] });
 			queryClient.invalidateQueries({
 				queryKey: queryKeys.orders.detail(order.id),
