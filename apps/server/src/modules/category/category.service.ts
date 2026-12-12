@@ -1,3 +1,4 @@
+import { HTTPException } from "hono/http-exception";
 import type {
 	CategoryCreateRequest,
 	CategoryGetAllRequest,
@@ -36,7 +37,7 @@ const getById = async (id: string): Promise<CategoryGetByIdResponse> => {
 	const category = await categoryRepository.getById({ id });
 
 	if (!category) {
-		throw new Error("Category not found");
+		throw new HTTPException(404, { message: "Category not found" });
 	}
 
 	return categoryFormatter.getByIdFormatter(category);

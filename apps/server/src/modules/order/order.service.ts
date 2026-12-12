@@ -1,3 +1,4 @@
+import { HTTPException } from "hono/http-exception";
 import { Prisma } from "@comic-book-catalogue/db";
 import type {
 	OrderCreateRequest,
@@ -95,7 +96,7 @@ const getById = async (id: string): Promise<OrderGetByIdResponse> => {
 	const order = await orderRepository.getById({ id });
 
 	if (!order) {
-		throw new Error("Order not found");
+		throw new HTTPException(404, { message: "Order not found" });
 	}
 
 	return orderFormatter.getByIdFormatter(order);
@@ -126,7 +127,7 @@ const create = async (
 			const book = booksById.get(bookId);
 
 			if (!book) {
-				throw new Error(`Book not found: ${bookId}`);
+				throw new HTTPException(404, { message: `Book not found: ${bookId}` });
 			}
 
 			totalPrice = totalPrice.plus(book.price.mul(quantity));

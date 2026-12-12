@@ -1,3 +1,4 @@
+import { HTTPException } from "hono/http-exception";
 import { Prisma } from "@comic-book-catalogue/db";
 import type {
 	BookCreateRequest,
@@ -72,7 +73,7 @@ const getById = async (id: string): Promise<BookGetByIdResponse> => {
 	const book = await bookRepository.getById({ id });
 
 	if (!book) {
-		throw new Error("Book not found");
+		throw new HTTPException(404, { message: "Book not found" });
 	}
 
 	return bookFormatter.getByIdFormatter(book);
