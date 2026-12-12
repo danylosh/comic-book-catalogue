@@ -152,7 +152,7 @@ const create = async (
 		},
 	};
 
-	const order = await orderRepository.create(data);
+		const order = await orderRepository.create(data, orderItems);
 
 	return orderFormatter.createFormatter(order);
 };
