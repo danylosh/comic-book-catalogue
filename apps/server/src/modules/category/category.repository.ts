@@ -1,3 +1,4 @@
+import { HTTPException } from "hono/http-exception";
 import type { Prisma } from "@comic-book-catalogue/db";
 import type {
 	CategoryFindManyInput,
@@ -48,6 +49,12 @@ const update = async (
 const remove = async (
 	where: Prisma.CategoryWhereUniqueInput,
 ): Promise<{ id: string }> => {
+	const inUse = await db.book.count({ where: { category: where } });
+
+	if (inUse > 0) {
+		throw new HTTPException(409, { message: "This category still has books" });
+	}
+
 	return db.category.delete({
 		where,
 		select: { id: true },

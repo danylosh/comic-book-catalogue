@@ -1,3 +1,4 @@
+import { HTTPException } from "hono/http-exception";
 import type { Prisma } from "@comic-book-catalogue/db";
 import type {
 	CustomerFindManyInput,
@@ -54,6 +55,12 @@ const update = async (
 const remove = async (
 	where: Prisma.CustomerWhereUniqueInput,
 ): Promise<{ id: string }> => {
+	const inUse = await db.order.count({ where: { customer: where } });
+
+	if (inUse > 0) {
+		throw new HTTPException(409, { message: "This customer has orders" });
+	}
+
 	return db.customer.delete({
 		where,
 		select: { id: true },

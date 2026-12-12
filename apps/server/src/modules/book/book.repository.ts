@@ -1,3 +1,4 @@
+import { HTTPException } from "hono/http-exception";
 import type { Prisma } from "@comic-book-catalogue/db";
 import type {
 	BookFindManyInput,
@@ -56,10 +57,16 @@ export const bookRepository = {
 		});
 	},
 
-	remove(where: Prisma.BookWhereUniqueInput): Promise<{ id: string }> {
+	async remove(where: Prisma.BookWhereUniqueInput): Promise<{ id: string }> {
+		const orderItems = await db.orderItem.count({ where: { book: where } });
+
+		if (orderItems > 0) {
+			throw new HTTPException(409, { message: "This book is in an order" });
+		}
+
 		return db.book.delete({
 			where,
 			select: { id: true },
 		});
 	},
-};
+	}
