@@ -64,14 +64,47 @@ const create = async (
 		});
 	});
 };
+
 const updateStatus = async (
 	where: Prisma.OrderWhereUniqueInput,
 	status: OrderStatus,
 ): Promise<OrderRecord> => {
-	return db.order.update({
-		where,
-		data: { status },
-		select: orderSelector.getByIdSelector(),
+	return db.$transaction(async (tx) => {
+		const current = await tx.order.findUniqueOrThrow({
+			where,
+			select: {
+				status: true,
+				items: { select: { bookId: true, quantity: true } },
+			},
+		});
+
+		// Only succeeds if nobody else changed the status in the meantime
+		const { count } = await tx.order.updateMany({
+			where: { ...where, status: current.status },
+			data: { status },
+		});
+
+		if (count === 0) {
+			throw new HTTPException(409, { message: "Order changed, try again" });
+		}
+
+		if (status === "CANCELLED" && current.status !== "CANCELLED") {
+			for (const { bookId, quantity } of current.items) {
+				await tx.book.update({
+					where: { id: bookId },
+					data: { stock: { increment: quantity } },
+				});
+			}
+		}
+
+		if (status !== "CANCELLED" && current.status === "CANCELLED") {
+			await takeStock(tx, current.items);
+		}
+
+		return tx.order.findUniqueOrThrow({
+			where,
+			select: orderSelector.getByIdSelector(),
+		});
 	});
 };
 
