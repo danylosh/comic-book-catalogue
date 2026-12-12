@@ -5,7 +5,7 @@ import { logger } from "hono/logger";
 import { ENV } from "./env.server";
 import { apiRoutes } from "./routes/api.routes";
 import { openApiRoutes } from "./routes/openapi.routes";
-import { auth } from "./services";
+import { auth, db } from "./services";
 
 const app = new Hono();
 
@@ -25,6 +25,13 @@ app.on(["POST", "GET"], "/api/auth/*", async (c) => auth.handler(c.req.raw));
 app.get("/api/openapi", openApiRoutes);
 
 app.route("/api", apiRoutes);
+
+
+
+app.get("/health", async (c) => {
+	await db.$queryRaw`SELECT 1`;
+	return c.json({ status: "ok" });
+});
 
 app.get("/", (c) => {
 	return c.text("OK");
